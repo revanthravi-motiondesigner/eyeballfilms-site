@@ -1,0 +1,67 @@
+(function () {
+  document.documentElement.classList.add('js');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // header turns solid once you scroll
+  const top = document.querySelector('.top');
+  const onScroll = () => top && top.classList.toggle('scrolled', scrollY > 40);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // the eye in the logo looks at the pointer
+  const pupil = document.querySelector('[data-pupil]');
+  if (pupil && !reduce) {
+    const eye = pupil.closest('svg');
+    addEventListener('pointermove', e => {
+      const r = eye.getBoundingClientRect();
+      const vx = e.clientX - (r.left + r.width / 2), vy = e.clientY - (r.top + r.height / 2);
+      const d = Math.hypot(vx, vy) || 1, k = Math.min(1, d / 260);
+      pupil.setAttribute('transform', `translate(${(vx / d * 4.2 * k).toFixed(2)} ${(vy / d * 2.6 * k).toFixed(2)})`);
+    }, { passive: true });
+  }
+
+  // hero field
+  const fieldHost = document.querySelector('[data-field]');
+  if (fieldHost && window.EyeballField) EyeballField(fieldHost, {});
+
+  // reel: muted loop, click anywhere on it for sound
+  document.querySelectorAll('[data-reel]').forEach(box => {
+    const v = box.querySelector('video'), btn = box.querySelector('.sound'), label = btn && btn.querySelector('span');
+    const sync = () => { if (label) label.textContent = v.muted ? 'Sound on' : 'Sound off'; btn && btn.setAttribute('aria-pressed', String(!v.muted)); };
+    box.addEventListener('click', () => { v.muted = !v.muted; v.play().catch(() => {}); sync(); });
+    new IntersectionObserver(([e]) => { if (e.isIntersecting) v.play().catch(() => {}); else { v.pause(); v.muted = true; sync(); } }, { threshold: 0.2 }).observe(box);
+    sync();
+  });
+
+  // case player: click to play with sound, then a mute button
+  document.querySelectorAll('[data-player]').forEach(box => {
+    const v = box.querySelector('video'), play = box.querySelector('.play'), mute = box.querySelector('.mute');
+    play.addEventListener('click', () => { v.muted = false; v.controls = false; v.play(); box.classList.add('playing'); });
+    v.addEventListener('click', () => { if (v.paused) v.play(); else v.pause(); });
+    mute.addEventListener('click', e => { e.stopPropagation(); v.muted = !v.muted; mute.setAttribute('aria-label', v.muted ? 'Turn sound on' : 'Turn sound off'); mute.innerHTML = v.muted ? ICON_OFF : ICON_ON; });
+  });
+
+  // launch cards: colour and a moving clip on hover
+  document.querySelectorAll('.card').forEach(c => {
+    const v = c.querySelector('video'); if (!v) return;
+    const on = () => { v.play().then(() => c.classList.add('live')).catch(() => {}); };
+    const off = () => { v.pause(); c.classList.remove('live'); };
+    if (matchMedia('(hover: hover)').matches) { c.addEventListener('pointerenter', on); c.addEventListener('pointerleave', off); }
+    c.addEventListener('focus', on); c.addEventListener('blur', off);
+  });
+
+  // rise in, and pixel reveals, as things come into view
+  if (!reduce && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); e.target.classList.add('in'); } }), { rootMargin: '0px 0px -10% 0px' });
+    document.querySelectorAll('[data-rise]').forEach(el => io.observe(el));
+    document.fonts.ready.then(() => {
+      const px = document.querySelectorAll('[data-pixel]');
+      px.forEach(el => EyeballPixel.prepare(el));
+      const po = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { po.unobserve(e.target); setTimeout(() => EyeballPixel.play(e.target), 120); } }), { rootMargin: '0px 0px -20% 0px' });
+      px.forEach(el => po.observe(el));
+      setTimeout(() => px.forEach(el => { if (el.dataset.px === 'wait' && el.getBoundingClientRect().top < innerHeight) EyeballPixel.play(el); }), 1500);
+    });
+  } else document.querySelectorAll('[data-rise]').forEach(el => el.classList.add('in'));
+
+  var ICON_ON = '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#F2F0EB" stroke-width="1.6"><path d="M3 7h3l4-3v10l-4-3H3z"/><path d="M13 6.5a3.5 3.5 0 010 5M14.8 4.5a6 6 0 010 9"/></svg>';
+  var ICON_OFF = '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#F2F0EB" stroke-width="1.6"><path d="M3 7h3l4-3v10l-4-3H3z"/><path d="M13 7l4 4M17 7l-4 4"/></svg>';
+})();

@@ -19,6 +19,14 @@
     }, { passive: true });
   }
 
+  // hero wall: each column holds its frames twice, so the drift loops without a seam
+  document.querySelectorAll('[data-wall]').forEach(wall => {
+    wall.querySelectorAll('.track').forEach(t => {
+      [...t.children].forEach(el => { const c = el.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.tabIndex = -1; t.appendChild(c); });
+    });
+    if (!reduce) wall.classList.add('run');
+  });
+
   // hero field
   const fieldHost = document.querySelector('[data-field]');
   if (fieldHost && window.EyeballField) EyeballField(fieldHost, {});
@@ -46,8 +54,35 @@
     const on = () => { v.play().then(() => c.classList.add('live')).catch(() => {}); };
     const off = () => { v.pause(); c.classList.remove('live'); };
     if (matchMedia('(hover: hover)').matches) { c.addEventListener('pointerenter', on); c.addEventListener('pointerleave', off); }
+    else if (c.tagName === 'FIGURE' && 'IntersectionObserver' in window && !reduce) {
+      // phones have no hover: best-shot clips play while they are on screen
+      new IntersectionObserver(([e]) => e.isIntersecting ? on() : off(), { threshold: 0.6 }).observe(c);
+    }
     c.addEventListener('focus', on); c.addEventListener('blur', off);
   });
+
+  // film cards without a case page open the film in a lightbox, with sound
+  const films = document.querySelectorAll('[data-film]');
+  if (films.length) {
+    const box = document.createElement('div');
+    box.className = 'lightbox'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.hidden = true;
+    box.innerHTML = '<div class="lb-inner"><video playsinline controls></video><div class="lb-bar"><span class="lb-title"></span><a class="lb-yt" target="_blank" rel="noopener">Watch on YouTube</a><button type="button" class="lb-close" aria-label="Close">Close</button></div></div>';
+    document.body.appendChild(box);
+    const v = box.querySelector('video'), title = box.querySelector('.lb-title'), yt = box.querySelector('.lb-yt');
+    let last = null;
+    const close = () => { v.pause(); v.removeAttribute('src'); v.load(); box.hidden = true; document.body.classList.remove('lb-open'); last && last.focus(); };
+    const open = a => {
+      last = a; title.textContent = a.dataset.title || '';
+      if (a.dataset.yt) { yt.href = a.dataset.yt; yt.hidden = false; } else yt.hidden = true;
+      v.src = a.dataset.film; v.poster = a.dataset.poster || ''; v.muted = false;
+      box.hidden = false; document.body.classList.add('lb-open');
+      v.play().catch(() => {}); box.querySelector('.lb-close').focus();
+    };
+    films.forEach(a => a.addEventListener('click', e => { e.preventDefault(); open(a); }));
+    box.addEventListener('click', e => { if (e.target === box) close(); });
+    box.querySelector('.lb-close').addEventListener('click', close);
+    addEventListener('keydown', e => { if (e.key === 'Escape' && !box.hidden) close(); });
+  }
 
   // rise in, and pixel reveals, as things come into view
   if (!reduce && 'IntersectionObserver' in window) {

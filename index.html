@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&family=Hanken+Grotesk:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="site.css?v=2">
+<link rel="stylesheet" href="site.css?v=4">
 </head>
 <body>
 
@@ -36,7 +36,8 @@
 
 <main id="top">
 <section class="hero" data-field>
-<div class="wrap">
+<div class="hero-split">
+<div class="hero-text">
 <a class="tagline" href="ostra.html" data-rise><b>New</b>Ostra launch film</a>
 <h1 data-pixel><span class="grey">Launch, brand and ad films</span><span class="white">for SaaS and AI companies.</span></h1>
 <p class="lead" data-rise style="--d:300ms">Script, storyboard, animation and sound, made for your launch day.</p>
@@ -45,38 +46,58 @@
 <a class="ghost" href="#reel"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M3 1.5v9l7-4.5z" fill="#F2F0EB"/></svg>Watch the reel</a>
 <span class="booking"><i></i>Booking films for January</span>
 </div>
-<div class="reel" id="reel" data-reel data-rise style="--d:520ms">
-<video src="media/reel-loop.mp4" poster="media/thumb-ostra.jpg" muted loop playsinline preload="metadata" aria-label="Eyeball Films showreel"></video>
-<button class="sound" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="#F2F0EB" stroke-width="1.6"><path d="M3 7h3l4-3v10l-4-3H3z"/><path d="M13 6.5a3.5 3.5 0 010 5"/></svg><span>Sound on</span></button>
+</div>
+<div class="wall" data-wall aria-label="Frames from recent films">
+<div class="col" style="--t:74s"><div class="track"><a class="tile" href="ostra.html"><img src="media/wall/ostra.jpg" width="480" height="360" alt="Ostra launch film" decoding="async"></a><a class="tile" href="genus-sage.html"><img src="media/wall/sage-ad.jpg" width="480" height="480" alt="Genus AI Sage: a product ad card" decoding="async"></a><a class="tile" href="presence-copilot.html"><img src="media/wall/presence-phone.jpg" width="480" height="600" alt="Presence Copilot on a phone" decoding="async"></a><a class="tile" href="heylist.html"><img src="media/wall/heylist-kitchen.jpg" width="480" height="600" alt="Heylist Community: a customer with a product" decoding="async"></a><a class="tile" href="https://youtu.be/oSeFLe0Nyl0" data-film="media/films/freddy.mp4" data-poster="media/films/freddy-poster.jpg" data-title="Freshworks Freddy AI Agent" data-yt="https://youtu.be/oSeFLe0Nyl0"><img src="media/wall/freddy.jpg" width="480" height="480" alt="Freshworks Freddy AI Agent film" decoding="async"></a><a class="tile" href="ostra.html"><img src="media/wall/ostra-ask.jpg" width="480" height="360" alt="Ostra: asking a question" decoding="async"></a></div></div>
+<div class="col" style="--t:88s"><div class="track"><a class="tile" href="https://youtu.be/ZGGy8a7yR1Y" data-film="media/films/vaultleap.mp4" data-poster="media/films/vaultleap-poster.jpg" data-title="VaultLeap" data-yt="https://youtu.be/ZGGy8a7yR1Y"><img src="media/wall/vaultleap.jpg" width="480" height="360" alt="VaultLeap launch ad" decoding="async"></a><a class="tile" href="ostra.html"><img src="media/wall/ostra-desk.jpg" width="480" height="600" alt="Ostra: a laptop on a desk" decoding="async"></a><a class="tile" href="https://youtu.be/Q0-J5fi6jd8" data-film="media/films/nimble.mp4" data-poster="media/films/nimble-poster.jpg" data-title="Nimble × ChatGPT" data-yt="https://youtu.be/Q0-J5fi6jd8"><img src="media/wall/nimble.jpg" width="480" height="270" alt="Nimble search inside ChatGPT" decoding="async"></a><a class="tile" href="heylist.html"><img src="media/wall/heylist-campaign.jpg" width="480" height="480" alt="Heylist Community: a campaign card" decoding="async"></a><a class="tile" href="presence-copilot.html"><img src="media/wall/presence-copilot.jpg" width="480" height="360" alt="Presence Copilot prompt" decoding="async"></a><a class="tile" href="https://youtu.be/zaZ_1Gq0zJI" data-film="media/films/rowboat.mp4" data-poster="media/films/rowboat-poster.jpg" data-title="Rowboat Spaces" data-yt="https://youtu.be/zaZ_1Gq0zJI"><img src="media/wall/rowboat.jpg" width="480" height="270" alt="Rowboat Spaces launch film" decoding="async"></a><a class="tile" href="genus-sage.html"><img src="media/wall/sage-brick.jpg" width="480" height="360" alt="Genus AI Sage: one product, one ad" decoding="async"></a></div></div>
+<div class="col" style="--t:66s"><div class="track"><a class="tile" href="genus-sage.html"><img src="media/wall/sage-runclub.jpg" width="480" height="480" alt="Genus AI Sage: a run club ad" decoding="async"></a><a class="tile" href="media/films/vendr.mp4" data-film="media/films/vendr.mp4" data-poster="media/films/vendr-poster.jpg" data-title="Vendr × Ruth AI"><img src="media/wall/vendr.jpg" width="480" height="270" alt="Vendr Ruth AI launch film" decoding="async"></a><a class="tile" href="heylist.html"><img src="media/wall/heylist-maker.jpg" width="480" height="600" alt="Heylist Community: a creator at home" decoding="async"></a><a class="tile" href="genus-sage.html"><img src="media/wall/sage-corridor.jpg" width="480" height="360" alt="Genus AI Sage: every product on every channel" decoding="async"></a><a class="tile" href="presence-copilot.html"><img src="media/wall/presence-voice.jpg" width="480" height="480" alt="Presence Copilot voice note" decoding="async"></a><a class="tile" href="https://www.youtube.com/watch?v=rWup1YxSU0E" data-film="media/films/genus-chatgpt.mp4" data-poster="media/films/genus-chatgpt-poster.jpg" data-title="Genus AI × ChatGPT" data-yt="https://www.youtube.com/watch?v=rWup1YxSU0E"><img src="media/wall/genus.jpg" width="480" height="270" alt="Genus AI launch film" decoding="async"></a></div></div>
 </div>
 </div>
 </section>
 
-<section class="clients wrap" aria-label="Films for">
-<p data-rise>Films for teams at</p>
+<section class="clients" aria-label="Clients">
+<p class="wrap" data-rise>Brands I have made films and motion for</p>
 <div class="ticker" data-rise><div class="row">
-<span>Rowboat</span><span>Nimble</span><span>Genus AI</span><span>Vendr</span><span>Rowboat</span><span>Nimble</span><span>Genus AI</span><span>Vendr</span>
-<span aria-hidden="true">Rowboat</span><span aria-hidden="true">Nimble</span><span aria-hidden="true">Genus AI</span><span aria-hidden="true">Vendr</span><span aria-hidden="true">Rowboat</span><span aria-hidden="true">Nimble</span><span aria-hidden="true">Genus AI</span><span aria-hidden="true">Vendr</span>
+<span class="logo" role="img" aria-label="Freshworks"><i style="--src:url(media/logos/freshworks-word.svg);width:118px"></i></span><span class="logo" role="img" aria-label="Genus AI"><i style="--src:url(media/logos/genus-ai.svg);width:34px"></i><b>Genus AI</b></span><span class="logo" role="img" aria-label="Phantom"><i style="--src:url(media/logos/phantom.svg);width:122px"></i></span><span class="logo" role="img" aria-label="Nimble"><i style="--src:url(media/logos/nimble.svg);width:140px"></i></span><span class="logo" role="img" aria-label="Vendr"><i style="--src:url(media/logos/vendr.svg);width:104px"></i></span><span class="logo" role="img" aria-label="Rowboat"><i style="--src:url(media/logos/rowboat-mask.png);width:120px"></i></span><span class="logo" role="img" aria-label="Tabs"><i style="--src:url(media/logos/tabs.svg);width:62px"></i></span><span class="logo" role="img" aria-label="VaultLeap"><i style="--src:url(media/logos/vaultleap.svg);width:124px"></i></span><span class="logo" role="img" aria-label="Aztec"><i style="--src:url(media/logos/aztec.svg);width:128px"></i></span><span class="logo" role="img" aria-label="PERQ"><i style="--src:url(media/logos/perq.svg);width:92px"></i></span><span class="logo" role="img" aria-label="Rechat"><i style="--src:url(media/logos/rechat.svg);width:128px"></i></span>
+<span class="logo" aria-hidden="true"><i style="--src:url(media/logos/freshworks-word.svg);width:118px"></i></span><span class="logo" aria-hidden="true"><i style="--src:url(media/logos/genus-ai.svg);width:34px"></i><b>Genus AI</b></span><span class="logo" aria-hidden="true"><i style="--src:url(media/logos/phantom.svg);width:122px"></i></span><span class="logo" aria-hidden="true"><i style="--src:url(media/logos/nimble.svg);width:140px"></i></span><span class="logo" aria-hidden="true"><i style="--src:url(media/logos/vendr.svg);width:104px"></i></span><span class="logo" aria-hidden="true"><i style="--src:url(media/logos/rowboat-mask.png);width:120px"></i></span><span class="logo" aria-hidden="true"><i style="--src:url(media/logos/tabs.svg);width:62px"></i></span><span class="logo" aria-hidden="true"><i style="--src:url(media/logos/vaultleap.svg);width:124px"></i></span><span class="logo" aria-hidden="true"><i style="--src:url(media/logos/aztec.svg);width:128px"></i></span><span class="logo" aria-hidden="true"><i style="--src:url(media/logos/perq.svg);width:92px"></i></span><span class="logo" aria-hidden="true"><i style="--src:url(media/logos/rechat.svg);width:128px"></i></span>
 </div></div>
+</section>
+
+<section class="reel-sec wrap" aria-label="Showreel">
+<div class="reel" id="reel" data-reel data-rise>
+<video src="media/reel-loop.mp4" poster="media/thumb-ostra.jpg" muted loop playsinline preload="metadata" aria-label="Eyeball Films showreel"></video>
+<button class="sound" type="button" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="#F2F0EB" stroke-width="1.6"><path d="M3 7h3l4-3v10l-4-3H3z"/><path d="M13 6.5a3.5 3.5 0 010 5"/></svg><span>Sound on</span></button>
+</div>
 </section>
 
 <section class="block wrap" id="work">
 <div class="head-row" data-rise>
 <h2><span class="grey">Selected launches</span><span class="white">for products that take a minute to get.</span></h2>
-<a href="#work">All films &rarr;</a>
+</div>
+<a class="feature" href="presence-copilot.html" data-rise>
+<div class="card"><div class="frame"><img src="media/thumb-presence.jpg" alt="Presence Copilot notification on a phone" style="filter:none"><video src="media/presence/clip-sweep.mp4" muted loop playsinline preload="none"></video></div></div>
+<div class="f-text"><span class="case-label">Luxury Presence · Independent motion study</span><h3>Presence Copilot</h3><p>Making digital assistance feel tangible. A 1:18 product demo: the screens rebuilt in Figma, a 3D phone, camera moves and a light sweep that leads the eye to Copilot.</p><span class="f-go">See how it was made &rarr;</span></div>
+</a>
+<div class="proof-row" data-rise>
+<div class="p-text"><div><span class="case-label">VaultLeap · Launch ad</span><h3>A 30-second go-to-market ad.</h3><p>VaultLeap is banking for freelancers who get paid from abroad.</p></div>
+<dl class="p-facts"><div><dt>0:30</dt><dd>Length</dd></div><div><dt>Jul 2025</dt><dd>Client review</dd></div></dl></div>
+<a class="card" href="https://youtu.be/ZGGy8a7yR1Y" data-film="media/films/vaultleap.mp4" data-poster="media/films/vaultleap-poster.jpg" data-title="VaultLeap" data-yt="https://youtu.be/ZGGy8a7yR1Y"><div class="frame"><img src="media/films/vaultleap-poster.jpg" alt="VaultLeap launch ad" loading="lazy" style="filter:none"><video src="media/films/vaultleap-loop.mp4" muted loop playsinline preload="none"></video><span class="watch">Watch film</span></div></a>
+<figure class="p-quote"><blockquote>"Ravi was phenomenal. He went above and beyond at every stage of our VaultLeap GTM ad. Patient, collaborative, and deeply creative - he pushed every frame to the max."</blockquote><figcaption>Client review on Upwork · Jul 2025</figcaption></figure>
 </div>
 <div class="grid">
-<a class="card" href="ostra.html" data-rise><div class="frame"><img src="media/thumb-ostra.jpg" alt="Ostra launch film"><video src="media/clip-ask.mp4" muted loop playsinline preload="none"></video></div><div class="meta">Ostra<span>0:56</span></div><div class="line">Answers from your own data.</div></a>
-<a class="card" href="#work" data-rise style="--d:80ms"><div class="frame"><img src="media/thumb-sage.jpg" alt="Genus AI Sage film"></div><div class="meta">Genus AI Sage<span>0:37</span></div><div class="line">Every product gets its own ad.</div></a>
-<a class="card" href="#work" data-rise style="--d:160ms"><div class="frame"><img src="media/thumb-heylist.jpg" alt="Heylist film"></div><div class="meta">Heylist<span>0:27</span></div><div class="line">Find creators among your own customers.</div></a>
-<a class="card" href="#work" data-rise><div class="frame"><img src="media/thumb-nimble.jpg" alt="Nimble film"></div><div class="meta">Nimble<span>0:40</span></div><div class="line">Search that works inside ChatGPT.</div></a>
-<a class="card" href="#work" data-rise style="--d:80ms"><div class="frame"><img src="media/thumb-rowboat.jpg" alt="Rowboat film"></div><div class="meta">Rowboat<span>0:47</span></div><div class="line">One workspace for people and their AI agents.</div></a>
-<a class="card" href="#work" data-rise style="--d:160ms"><div class="frame"><img src="media/thumb-vendr.jpg" alt="Vendr film"></div><div class="meta">Vendr<span>0:32</span></div><div class="line">Launching Ruth AI.</div></a>
+<a class="card" href="ostra.html" data-rise style="--d:0ms"><div class="frame"><img src="media/thumb-ostra.jpg" alt="Ostra launch film" loading="lazy"><video src="media/clip-ask.mp4" muted loop playsinline preload="none"></video></div><div class="meta">Ostra<span>0:56</span></div><div class="line">Answers from your own data.</div></a>
+<a class="card" href="genus-sage.html" data-rise style="--d:80ms"><div class="frame"><img src="media/thumb-sage.jpg" alt="Genus AI Sage launch film" loading="lazy"><video src="media/genus-sage/clip-wall.mp4" muted loop playsinline preload="none"></video></div><div class="meta">Genus AI Sage<span>0:37</span></div><div class="line">Every product gets its own ad.</div></a>
+<a class="card" href="heylist.html" data-rise style="--d:160ms"><div class="frame"><img src="media/thumb-heylist.jpg" alt="Heylist Community product film" loading="lazy"><video src="media/heylist/clip-list.mp4" muted loop playsinline preload="none"></video></div><div class="meta">Heylist Community<span>0:27</span></div><div class="line">Find creators among your own customers.</div></a>
+<a class="card" href="https://youtu.be/Q0-J5fi6jd8" data-film="media/films/nimble.mp4" data-poster="media/films/nimble-poster.jpg" data-title="Nimble × ChatGPT" data-yt="https://youtu.be/Q0-J5fi6jd8" data-rise style="--d:0ms"><div class="frame"><img src="media/thumb-nimble.jpg" alt="Nimble search inside ChatGPT" loading="lazy"><video src="media/films/nimble-loop.mp4" muted loop playsinline preload="none"></video><span class="watch">Watch film</span></div><div class="meta">Nimble × ChatGPT<span>0:40</span></div><div class="line">Search that works inside ChatGPT.</div></a>
+<a class="card" href="https://youtu.be/zaZ_1Gq0zJI" data-film="media/films/rowboat.mp4" data-poster="media/films/rowboat-poster.jpg" data-title="Rowboat Spaces" data-yt="https://youtu.be/zaZ_1Gq0zJI" data-rise style="--d:80ms"><div class="frame"><img src="media/thumb-rowboat.jpg" alt="Rowboat Spaces launch film" loading="lazy"><video src="media/films/rowboat-loop.mp4" muted loop playsinline preload="none"></video><span class="watch">Watch film</span></div><div class="meta">Rowboat Spaces<span>0:46</span></div><div class="line">One workspace for people and their AI agents.</div></a>
+<a class="card" href="https://www.youtube.com/watch?v=rWup1YxSU0E" data-film="media/films/genus-chatgpt.mp4" data-poster="media/films/genus-chatgpt-poster.jpg" data-title="Genus AI × ChatGPT" data-yt="https://www.youtube.com/watch?v=rWup1YxSU0E" data-rise style="--d:160ms"><div class="frame"><img src="media/thumb-genus.jpg" alt="Genus AI launch film" loading="lazy"><video src="media/films/genus-chatgpt-loop.mp4" muted loop playsinline preload="none"></video><span class="watch">Watch film</span></div><div class="meta">Genus AI × ChatGPT<span>1:50</span></div><div class="line">Introducing Sage and its ChatGPT integration.</div></a>
+<a class="card" href="media/films/vendr.mp4" data-film="media/films/vendr.mp4" data-poster="media/films/vendr-poster.jpg" data-title="Vendr × Ruth AI" data-rise style="--d:0ms"><div class="frame"><img src="media/thumb-vendr.jpg" alt="Vendr Ruth AI launch film" loading="lazy"><video src="media/films/vendr-loop.mp4" muted loop playsinline preload="none"></video><span class="watch">Watch film</span></div><div class="meta">Vendr × Ruth AI<span>0:35</span></div><div class="line">Launching Ruth AI.</div></a>
+<a class="card" href="https://youtu.be/oSeFLe0Nyl0" data-film="media/films/freddy.mp4" data-poster="media/films/freddy-poster.jpg" data-title="Freshworks Freddy AI Agent" data-yt="https://youtu.be/oSeFLe0Nyl0" data-rise style="--d:80ms"><div class="frame"><img src="media/films/freddy-poster.jpg" alt="Freshworks Freddy AI Agent film" loading="lazy"><video src="media/films/freddy-loop.mp4" muted loop playsinline preload="none"></video><span class="watch">Watch film</span></div><div class="meta">Freshworks Freddy AI<span>1:24</span></div><div class="line">An AI agent that answers support questions.</div></a>
+<a class="card next" href="#contact" data-rise style="--d:160ms"><div class="frame"><span>Your launch<br>could be next.</span></div><div class="meta">Start a film<span>&rarr;</span></div><div class="line">Booking films for January.</div></a>
 </div>
 <div class="quotes">
-<figure data-rise><blockquote>"Ravi was phenomenal. He went above and beyond at every stage of our VaultLeap GTM ad. Patient, collaborative, and deeply creative - he pushed every frame to the max."</blockquote><figcaption>Upwork client · launch ad for a fintech app · Jul 2025</figcaption></figure>
-<figure data-rise style="--d:80ms"><blockquote>"Ravi was amazing. He is literally good at everything. [...] His projects were clean, he was on time, he was fun and friendly, and his design and motion were just perfect."</blockquote><figcaption>Upwork client · motion graphics for a short video · Sep 2025</figcaption></figure>
-<figure data-rise style="--d:160ms"><blockquote>"Very easy to work with, gave us exactly what we wanted!"</blockquote><figcaption>Upwork client · case study reel · Sep 2025</figcaption></figure>
+<figure data-rise><blockquote>"Ravi was amazing. He is literally good at everything. [...] His projects were clean, he was on time, he was fun and friendly, and his design and motion were just perfect."</blockquote><figcaption>Upwork client · motion graphics for a short video · Sep 2025</figcaption></figure>
+<figure data-rise style="--d:80ms"><blockquote>"Very easy to work with, gave us exactly what we wanted!"</blockquote><figcaption>Upwork client · case study reel · Sep 2025</figcaption></figure>
 </div>
 </section>
 
@@ -144,10 +165,15 @@
 </section>
 </main>
 
-<footer><div class="wrap"><span>© 2026 Eyeball Films. Eyeball Films is the trade name of Revanth Ravi, India.</span><nav><a href="mailto:hello@eyeballfilms.com">Email</a><a href="https://www.linkedin.com/in/revanth-motion-designer" rel="noopener">LinkedIn</a><a href="https://www.upwork.com/freelancers/~0118e81a9a6b7f20d8" rel="noopener">Upwork</a></nav></div></footer>
+<footer><div class="wrap foot">
+<div class="f-brand"><span class="brand">Eyeball Films</span><p>Launch, brand and ad films for SaaS and AI companies.</p><a href="mailto:hello@eyeballfilms.com">hello@eyeballfilms.com</a><p class="f-badge">Top Rated Plus on Upwork · 26 client reviews</p></div>
+<nav aria-label="Films"><b>Films</b><a href="presence-copilot.html">Presence Copilot</a><a href="ostra.html">Ostra</a><a href="genus-sage.html">Genus AI Sage</a><a href="heylist.html">Heylist Community</a></nav>
+<nav aria-label="Studio"><b>Studio</b><a href="#work">Work</a><a href="#prices">Prices</a><a href="#how">How it works</a><a href="#about">About</a><a href="#faq">Questions</a></nav>
+<nav aria-label="Elsewhere"><b>Elsewhere</b><a href="https://www.linkedin.com/in/revanth-motion-designer" rel="noopener">LinkedIn</a><a href="https://www.upwork.com/freelancers/~0118e81a9a6b7f20d8" rel="noopener">Upwork</a><a href="mailto:hello@eyeballfilms.com">Email</a></nav>
+</div><div class="wrap legal"><span>© 2026 Eyeball Films. Eyeball Films is the trade name of Revanth Ravi, India.</span></div></footer>
 
 <script src="field.js"></script>
 <script src="pixel.js"></script>
-<script src="main.js"></script>
+<script src="main.js?v=4"></script>
 </body>
 </html>

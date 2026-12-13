@@ -245,6 +245,8 @@ body.lb-open{overflow:hidden}
   .top nav{padding:12px 20px}
   .brand{font-size:20px;gap:8px}
   .top .pill{font-size:14px;padding:5px 14px 5px 5px;gap:8px}
+  .bts .pill{left:12px;bottom:12px;font-size:14px;min-height:44px;padding:6px 16px 6px 6px;gap:8px}
+  .bts .pill .dot{width:32px;height:32px}
   .hero{padding-top:130px}
   .grid{grid-template-columns:1fr}
 }

@@ -74,7 +74,9 @@
     const open = a => {
       last = a; title.textContent = a.dataset.title || '';
       if (a.dataset.yt) { yt.href = a.dataset.yt; yt.hidden = false; } else yt.hidden = true;
-      v.src = a.dataset.film; v.poster = a.dataset.poster || ''; v.muted = false;
+      // a film with a 1080p copy plays that one, unless the visitor is on a slow or data-saving connection
+      const net = navigator.connection, slow = net && (net.saveData || /2g|3g/.test(net.effectiveType || ''));
+      v.src = (a.dataset.filmHd && !slow) ? a.dataset.filmHd : a.dataset.film; v.poster = a.dataset.poster || ''; v.muted = false;
       box.hidden = false; document.body.classList.add('lb-open');
       v.play().catch(() => {}); box.querySelector('.lb-close').focus();
     };

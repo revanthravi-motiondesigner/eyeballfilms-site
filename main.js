@@ -51,8 +51,15 @@
   // launch cards: colour and a moving clip on hover
   document.querySelectorAll('.card').forEach(c => {
     const v = c.querySelector('video'); if (!v) return;
-    const on = () => { v.play().then(() => c.classList.add('live')).catch(() => {}); };
-    const off = () => { v.pause(); c.classList.remove('live'); };
+    // browsers that refuse a clip before the first click (Edge "limit autoplay") get a looping WebP instead
+    const fallback = () => {
+      const src = c.dataset.anim; if (!src) return;
+      let im = c.querySelector('img.anim');
+      if (!im) { im = document.createElement('img'); im.className = 'anim'; im.alt = ''; im.setAttribute('aria-hidden', 'true'); im.decoding = 'async'; im.src = src; v.after(im); }
+      c.classList.add('anim-on');
+    };
+    const on = () => { v.play().then(() => { c.classList.remove('anim-on'); c.classList.add('live'); }).catch(e => { if (e && e.name === 'NotAllowedError') fallback(); }); };
+    const off = () => { v.pause(); c.classList.remove('live', 'anim-on'); };
     if (matchMedia('(hover: hover)').matches) { c.addEventListener('pointerenter', on); c.addEventListener('pointerleave', off); }
     else if (c.tagName === 'FIGURE' && 'IntersectionObserver' in window && !reduce) {
       // phones have no hover: best-shot clips play while they are on screen

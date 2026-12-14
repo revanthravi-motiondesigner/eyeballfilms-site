@@ -467,3 +467,6 @@ footer .legal{border-top:1px solid var(--line);padding-top:22px;padding-bottom:3
 .ghost.copy.done .c1{display:none}.ghost.copy.done .c2{display:inline}
 .w-me span{color:#F2F0EB}
 .contact .note{flex-basis:100%;margin-top:2px}
+/* hover fallback when the browser refuses the clip: a looping WebP, full colour */
+.card img.anim{filter:none;opacity:0;transform:none}
+.card.anim-on img.anim{opacity:1}

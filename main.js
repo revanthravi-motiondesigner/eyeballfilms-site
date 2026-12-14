@@ -58,8 +58,14 @@
       if (!im) { im = document.createElement('img'); im.className = 'anim'; im.alt = ''; im.setAttribute('aria-hidden', 'true'); im.decoding = 'async'; im.src = src; v.after(im); }
       c.classList.add('anim-on');
     };
-    const on = () => { v.play().then(() => { c.classList.remove('anim-on'); c.classList.add('live'); }).catch(e => { if (e && e.name === 'NotAllowedError') fallback(); }); };
-    const off = () => { v.pause(); c.classList.remove('live', 'anim-on'); };
+    // if the clip has not started soon (refused, stalled or still loading), show the WebP until it does
+    let wait = 0, hov = false;
+    v.addEventListener('playing', () => { if (!hov) { v.pause(); return; } clearTimeout(wait); c.classList.remove('anim-on'); c.classList.add('live'); });
+    const on = () => {
+      hov = true; clearTimeout(wait); wait = setTimeout(() => { if (hov && !c.classList.contains('live')) fallback(); }, 600);
+      v.play().catch(() => { if (hov) fallback(); });
+    };
+    const off = () => { hov = false; clearTimeout(wait); v.pause(); c.classList.remove('live', 'anim-on'); };
     if (matchMedia('(hover: hover)').matches) { c.addEventListener('pointerenter', on); c.addEventListener('pointerleave', off); }
     else if (c.tagName === 'FIGURE' && 'IntersectionObserver' in window && !reduce) {
       // phones have no hover: best-shot clips play while they are on screen

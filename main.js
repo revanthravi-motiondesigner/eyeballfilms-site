@@ -99,6 +99,31 @@
     });
   } else document.querySelectorAll('[data-rise]').forEach(el => el.classList.add('in'));
 
+
+  // in-page links: one short eased scroll, with the target already in place, so nothing moves after it lands
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+    const id = a.getAttribute('href').slice(1); const t = id && document.getElementById(id); if (!t) return;
+    e.preventDefault();
+    t.querySelectorAll('[data-rise]').forEach(el => { el.style.transition = 'none'; el.classList.add('in'); requestAnimationFrame(() => requestAnimationFrame(() => el.style.transition = '')); });
+    t.querySelectorAll('[data-pixel]').forEach(el => { if (el.dataset.px === 'wait') { (el._px || []).forEach(L => L.classList.add('on')); el.dataset.px = 'done'; } });
+    const y0 = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    const y1 = Math.min(max, t.getBoundingClientRect().top + scrollY - (id === 'contact' ? 0 : 84));
+    history.pushState(null, '', '#' + id);
+    if (reduce) { scrollTo(0, y1); return; }
+    const d = y1 - y0, ms = Math.min(900, 380 + Math.abs(d) * 0.06), st = performance.now();
+    const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+    const html = document.documentElement; html.style.scrollBehavior = 'auto';
+    const f = now => { const k = Math.min(1, (now - st) / ms); scrollTo(0, y0 + d * ease(k)); if (k < 1) requestAnimationFrame(f); else html.style.scrollBehavior = ''; };
+    requestAnimationFrame(f);
+  }));
+
+  // copy the email address
+  document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', () => {
+    const done = () => { b.classList.add('done'); setTimeout(() => b.classList.remove('done'), 1800); };
+    if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.copy).then(done, () => { location.href = 'mailto:' + b.dataset.copy; });
+    else location.href = 'mailto:' + b.dataset.copy;
+  }));
+
   var ICON_ON = '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#F2F0EB" stroke-width="1.6"><path d="M3 7h3l4-3v10l-4-3H3z"/><path d="M13 6.5a3.5 3.5 0 010 5M14.8 4.5a6 6 0 010 9"/></svg>';
   var ICON_OFF = '<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#F2F0EB" stroke-width="1.6"><path d="M3 7h3l4-3v10l-4-3H3z"/><path d="M13 7l4 4M17 7l-4 4"/></svg>';
 })();

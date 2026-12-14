@@ -15,7 +15,7 @@
       const r = eye.getBoundingClientRect();
       const vx = e.clientX - (r.left + r.width / 2), vy = e.clientY - (r.top + r.height / 2);
       const d = Math.hypot(vx, vy) || 1, k = Math.min(1, d / 260);
-      pupil.setAttribute('transform', `translate(${(vx / d * 4.2 * k).toFixed(2)} ${(vy / d * 2.6 * k).toFixed(2)})`);
+      pupil.setAttribute('transform', `translate(${(vx / d * 2.2 * k).toFixed(2)} ${(vy / d * 1.8 * k).toFixed(2)})`);
     }, { passive: true });
   }
 

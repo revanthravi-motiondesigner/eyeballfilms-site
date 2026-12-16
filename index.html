@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&family=Hanken+Grotesk:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="site.css?v=9">
+<link rel="stylesheet" href="site.css?v=12">
 </head>
 <body>
 
@@ -97,14 +97,50 @@
 </section>
 
 <section class="block wrap" id="prices">
-<h2 data-rise><span class="grey">Prices start here.</span><span class="white">One fixed price after the first call.</span></h2>
-<p class="sub" data-rise>Each one includes script, storyboard, design, animation, music and sound, and two rounds of changes.</p>
-<div class="prices">
-<div class="price" data-rise><div class="top-row">Short film</div><div class="num">$1,500<small> from</small></div><ul><li>For one feature or an ad</li><li>30 to 40 seconds</li><li>First cut in 3 working days</li><li>Final in about 1 week</li></ul><a href="mailto:hello@eyeballfilms.com?subject=Short%20film&amp;body=Product%20link%3A%0ALaunch%20date%3A%0AA%20film%20you%20like%3A%0A">Start a short film</a></div>
-<div class="price main" data-rise style="--d:80ms"><div class="top-row">Launch film<em>Start here</em></div><div class="num">$3,000<small> from</small></div><ul><li>For a product launch</li><li>About 60 seconds</li><li>First cut in 1 week</li><li>Final in about 2 weeks</li></ul><a href="mailto:hello@eyeballfilms.com?subject=Launch%20film&amp;body=Product%20link%3A%0ALaunch%20date%3A%0AA%20film%20you%20like%3A%0A">Start a launch film</a></div>
-<div class="price" data-rise style="--d:160ms"><div class="top-row">Walkthrough film</div><div class="num">$4,500<small> from</small></div><ul><li>For a full walkthrough</li><li>90 to 120 seconds</li><li>First cut in 2 weeks</li><li>Final in about 3 weeks</li></ul><a href="mailto:hello@eyeballfilms.com?subject=Walkthrough%20film&amp;body=Product%20link%3A%0ALaunch%20date%3A%0AA%20film%20you%20like%3A%0A">Start a walkthrough film</a></div>
+<h2 data-rise><span class="grey">Pick your film.</span><span class="white">One fixed price after the first call.</span></h2>
+<p class="sub" data-rise>Each film includes script, storyboard, design, animation, music and sound, and two rounds of changes. Pick what you need and see where you start.</p>
+<div class="builder" data-builder>
+<div class="b-steps">
+
+<fieldset class="b-step" data-rise>
+<legend><span class="b-no">01</span>Choose your film</legend>
+<div class="b-films">
+<label class="b-film"><input type="radio" name="film" value="short" data-name="Short film" data-price="1500"><span class="b-pic"><img src="media/thumb-heylist.jpg" alt="" loading="lazy"></span><span class="b-body"><b>Short film</b><small>30 to 40 seconds · final in about 1 week</small><span class="b-desc">For one feature or an ad.</span><span class="b-price">$1,500<small> from</small></span></span></label>
+<label class="b-film"><input type="radio" name="film" value="launch" data-name="Launch film" data-price="3000" checked><span class="b-pic"><img src="media/thumb-ostra.jpg" alt="" loading="lazy"></span><span class="b-body"><b>Launch film <i class="b-new">Start here</i></b><small>About 60 seconds · final in about 2 weeks</small><span class="b-desc">For a product launch.</span><span class="b-price">$3,000<small> from</small></span></span></label>
+<label class="b-film"><input type="radio" name="film" value="walk" data-name="Walkthrough film" data-price="4500"><span class="b-pic"><img src="media/thumb-presence.jpg" alt="" loading="lazy"></span><span class="b-body"><b>Walkthrough film</b><small>90 to 120 seconds · final in about 3 weeks</small><span class="b-desc">For a full walkthrough.</span><span class="b-price">$4,500<small> from</small></span></span></label>
 </div>
-<p class="sub" style="margin-top:28px">Brand films and ads: ask, and I'll price them after a short call.</p>
+</fieldset>
+
+<fieldset class="b-step" data-rise>
+<legend><span class="b-no">02</span>Will you be in it?</legend>
+<div class="b-rows">
+<label class="b-row"><input type="radio" name="founder" value="no" data-price="0" checked><span class="b-dot"></span><span class="b-body"><b>No, the product tells the story</b><span class="b-desc">Screens, motion and voice-over only.</span></span><span class="b-price">$0</span></label>
+<label class="b-row b-row-pic"><input type="radio" name="founder" value="yes" data-price="1500"><span class="b-dot"></span><span class="b-body"><b>Yes, founder on camera <i class="b-new">New</i></b><span class="b-desc">You film yourself on your phone with my one-page guide. I light it, set it in a better room and add a second angle, so it looks like a studio shoot. No crew, no travel. <a href="#how">See it in my own film</a>.</span></span><span class="b-price">+$1,500</span><img src="media/films/how-it-works-poster.jpg" alt="" loading="lazy"></label>
+</div>
+</fieldset>
+
+<fieldset class="b-step" data-rise>
+<legend><span class="b-no">03</span>Anything else?</legend>
+<div class="b-rows">
+<label class="b-row"><input type="checkbox" name="extra" value="ad" data-name="Ad cut" data-price="1000"><span class="b-box"></span><span class="b-body"><b>Ad cut</b><span class="b-desc">A 15 to 30 second ad built from your film's shots, for paid social.</span></span><span class="b-price">$1,000<small> from</small></span></label>
+<label class="b-row"><input type="checkbox" name="extra" value="after" data-name="After launch" data-price="0"><span class="b-box"></span><span class="b-body"><b>After launch</b><span class="b-desc">A new film or ad each month for your next releases. Three months minimum.</span></span><span class="b-price">Ask</span></label>
+</div>
+<p class="b-foot">Brand films: ask, and I'll price them after a short call.</p>
+</fieldset>
+</div>
+
+<aside class="b-sum" data-rise aria-live="polite">
+<h3>Your film</h3>
+<div class="s-row"><small>Film</small><span><b data-s="film">Launch film</b><i data-s="filmp">$3,000</i></span></div>
+<div class="s-row"><small>On camera</small><span><b data-s="founder">Product only</b><i data-s="founderp">$0</i></span></div>
+<div class="s-row"><small>Extras</small><span><b data-s="extras">None</b><i data-s="extrasp">$0</i></span></div>
+<div class="s-total"><small>Your film starts from</small><strong data-s="total">$3,000</strong><span data-s="ask" hidden>plus monthly work, priced on the call</span></div>
+<a class="pill big s-go" data-s="mail" href="mailto:hello@eyeballfilms.com?subject=Launch%20film&amp;body=Film%3A%20Launch%20film%20(from%20%243%2C000)%0AFounder%20on%20camera%3A%20No%0AExtras%3A%20None%0A%0AProduct%20link%3A%0ALaunch%20date%3A%0AA%20film%20you%20like%3A%0A"><span class="dot"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#F2F0EB" stroke-width="1.6"><path d="M2 7h10M8 3l4 4-4 4"/></svg></span>Start this film</a>
+<button class="s-copy" type="button" data-s="copy">Copy my film brief</button>
+<p class="s-note">No checkout. I confirm one fixed price after a short call. Half to start, half before the final files.</p>
+<p class="s-open"><span></span>Taking new films for January</p>
+</aside>
+</div>
 </section>
 
 <section class="block wrap" id="how">
@@ -181,9 +217,11 @@
 <div data-rise>
 <details><summary>Do you use AI?</summary><p>Where it suits the film, yes, for some footage. I tell you which shots are generated.</p></details>
 <details><summary>Who does the voice-over?</summary><p>An AI voice, or a human actor if you prefer. I tell you which it is, and who the actor is, before work starts.</p></details>
+<details><summary>Can I be in the film without a film crew?</summary><p>Yes. I send a one-page guide, you film yourself on your phone in an hour or two, and I do the rest: light, room, second angle and edit. The <a href="#how">How it works</a> film above was made this way, from my own phone footage.</p></details>
 <details><summary>How long does it take?</summary><p>A first cut in 3 working days to 2 weeks, depending on length. The clock starts when I have your brief, screens and brand files.</p></details>
 <details><summary>What do you need from me to start?</summary><p>The brief, your product screens or a login, and your brand files.</p></details>
 <details><summary>How many changes can I ask for?</summary><p>Two rounds, each taken care of in one to two working days.</p></details>
+<details><summary>How do I pay?</summary><p>Half when we start, half before I send the final files.</p></details>
 <details><summary>Can you make short cuts for social, or motion for a website?</summary><p>Yes. I quote them together with the main film, and a set costs less per film.</p></details>
 </div>
 </div>
@@ -210,5 +248,6 @@
 <script src="pixel.js"></script>
 <script src="main.js?v=10"></script>
 <script src="how.js?v=5"></script>
+<script src="builder.js?v=1"></script>
 </body>
 </html>

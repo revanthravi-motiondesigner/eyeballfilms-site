@@ -1,0 +1,82 @@
+.hero h1{font-size:clamp(42px,4.85vw,72px);letter-spacing:-.04em}
+.hero h1 .grey{color:#bdb6b0}
+.hero .lead{max-width:490px}
+.hero .pill.big,.ask .pill{padding:14px 22px}
+.hero .pill svg path{fill:#131313}
+.by{color:#d2b7a4;margin:19px 0 0;font-size:15px}
+.clients{padding-top:36px}.ticker .logo{height:86px}
+.reel-sec{padding-top:64px}
+.pause{position:absolute;right:18px;bottom:18px;background:#111b;color:white;cursor:pointer;border:1px solid #fff4;border-radius:50%;width:42px;height:42px;font-size:16px}
+section.block,section.contact{padding-top:108px}section.contact{padding-bottom:86px}
+h2{letter-spacing:-.034em}
+.head-row{margin-bottom:34px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 24px}
+.card img{filter:none}
+.more,.ask a:last-child,.trust{color:#dfbda6}
+.more{display:inline-block;margin-top:28px;font-size:18px}
+.more span{padding-left:6px}
+.quotes{margin:64px auto 0;max-width:920px}
+.quotes figure{border:0;background:none;text-align:center;padding:0;gap:18px}
+.quotes blockquote{font:500 clamp(22px,2.25vw,33px)/1.27 var(--head);letter-spacing:-.02em;text-wrap:balance}
+#how{display:grid;grid-template-columns:1fr 1.45fr;align-items:center;gap:5%}
+#about p,#prices>p{color:#c1bfba;line-height:1.5;margin:16px 0}
+#about h2{font-size:clamp(36px,3.6vw,52px)}
+.trust{display:block;font-size:15px;margin-top:22px}
+.rates{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:30px 0 22px}
+.rates a{padding:28px;border-radius:18px;border:1px solid #ffffff20;background:#151515}
+.rates a:nth-child(2){background:linear-gradient(130deg,#30251e,#171515);border-color:#bc9074}
+.rates a:hover{border-color:#f2eeeb}
+.rates h3{font:500 26px var(--head);margin:0}
+.rates p{color:#bcb9b4;margin:6px 0 38px;font-size:16px}
+.rates strong{font:500 34px var(--head)}.rates small{font:400 16px var(--body);color:#c1bfba}
+.ask{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:24px}
+footer .foot{grid-template-columns:2fr 1fr 1fr}
+.subpage .feature{margin-top:60px}
+.subpage section.block{padding-top:140px;padding-bottom:80px}
+.subpage h1{font-size:clamp(44px,5vw,68px)}
+@media(max-width:1000px){
+.hero h1{font-size:clamp(34px,9.9vw,68px)}
+.hero-split{gap:32px}.hero-text{padding-top:110px}
+#how{grid-template-columns:1fr;gap:24px}
+.rates{grid-template-columns:1fr;gap:10px}
+.rates a{display:grid;grid-template-columns:1fr auto;align-items:center;padding:18px}
+.rates strong{grid-column:2;grid-row:1/3;text-align:right;font-size:24px}
+.rates small{display:block;font-size:13px}
+.rates h3{font-size:21px}.rates p{margin:2px 0 0;font-size:14px}
+}
+@media(max-width:700px){
+.hero .lead{margin-top:16px;font-size:18px}
+.hero .ctas{margin-top:24px;gap:9px;flex-direction:row;align-items:center}
+.hero .pill.big,.hero .ghost,.ask a{font-size:14px;padding:12px 14px;min-height:44px}
+.by{font-size:14px;margin-top:14px}
+.tile{height:108px}
+.ticker .logo{height:68px;width:152px}
+.clients p{margin-bottom:14px}
+.reel-sec{padding-top:36px}
+.grid{grid-template-columns:1fr;gap:24px}
+.head-row{margin-bottom:22px}
+section.block,section.contact{padding-top:64px}
+section.contact{padding-bottom:54px}
+.quotes{margin-top:44px}
+.quotes blockquote{font-size:21px}
+.card .meta{margin-top:9px}
+.ask{gap:12px}
+.ask a:last-child{padding:8px 0}
+footer .foot{grid-template-columns:1fr 1fr;padding:32px 20px}
+.foot .f-brand{grid-column:1/-1}
+.foot p{display:none}
+.faq{gap:22px}
+.pause{width:34px;height:34px;bottom:12px;right:12px}
+.bts .pill.big{font-size:14px}
+}
+@media(max-width:365px){.hero .pill.big,.hero .ghost{padding:10px;font-size:13px}.hero h1{font-size:9.8vw}.rates a{padding:12px}.rates p{font-size:12px}}
+.clients p{font-size:18px;color:#c2bcb6;margin-bottom:18px}
+.ticker .logo i{background:#adaaa4}
+.foot .f-brand a{display:block;margin-top:8px}
+#how{column-gap:5%;row-gap:24px}
+.ticker .logo b{color:#adaaa4}
+.rates small{font-family:var(--body)}
+.hero h1 span{line-height:1.07}
+#reel, #about{scroll-margin-top:90px}
+@media(min-width:1001px) and (max-width:1190px){.hero-split{grid-template-columns:50% 1fr;gap:28px}.hero h1{font-size:4.65vw}}
+@media(max-width:700px){.clients{padding-top:26px}.clients p{font-size:16px}.quotes{grid-template-columns:1fr}.rates strong{font-size:22px}.ticker .logo{height:66px}.hero .lead{max-width:410px}}

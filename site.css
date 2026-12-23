@@ -531,3 +531,14 @@ footer .legal{border-top:1px solid var(--line);padding-top:22px;padding-bottom:3
 @media (max-width:1000px){.builder{grid-template-columns:1fr}.b-sum{position:static}}
 @media (max-width:760px){.b-films{grid-template-columns:1fr}.b-pic{display:none}.b-film .b-body{padding:18px 54px 18px 20px}.b-film .b-price{font-size:28px}.b-film::after{top:18px;right:18px}.b-row-pic{grid-template-columns:22px minmax(0,1fr) auto}.b-row-pic img{display:none}.b-step legend{font-size:22px}}
 @media (max-width:460px){.b-row{grid-template-columns:22px minmax(0,1fr);}.b-row .b-price{grid-column:2;font-size:19px}.b-film .b-desc{display:none}}
+
+/* the home page's review card also uses .player, so put the film player back in the page flow */
+.case-hero .player{position:relative;left:auto;right:auto;top:auto;bottom:auto;display:block;padding:0;background:#111;border:1px solid var(--line);border-radius:22px}
+
+/* January offer */
+.s-offer,.rate-offer{color:#C9C7C1;font-size:15px;line-height:1.5}
+.s-offer{border:1px solid rgba(207,170,143,.45);border-radius:12px;padding:12px 14px;margin:14px 0 0}
+.rate-offer{margin:22px 0 0}
+.s-offer b,.rate-offer b{color:var(--sand);font-weight:600;margin-right:6px}
+.b-price s{color:#9C9A94;font-size:.75em;margin-right:4px}
+.s-offer[hidden],.rate-offer[hidden]{display:none}

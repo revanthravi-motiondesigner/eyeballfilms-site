@@ -20,7 +20,7 @@
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600&amp;family=Hanken+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
-<link href="site.css?v=12" rel="stylesheet"/>
+<link href="site.css?v=31" rel="stylesheet"/>
 <link href="curated.css" rel="stylesheet"/></head>
 <body class="subpage">
 <header class="top">
@@ -41,22 +41,22 @@
 <fieldset class="b-step" data-rise="">
 <legend><span class="b-no">01</span>Choose your film</legend>
 <div class="b-films">
-<label class="b-film"><input data-name="Short film" data-price="1500" name="film" type="radio" value="short"/><span class="b-pic"><img alt="" loading="lazy" src="media/thumb-heylist.jpg"/></span><span class="b-body"><b>Short film</b><small>30 to 40 seconds · final in about 1 week</small><span class="b-desc">For one feature or an ad.</span><span class="b-price">$1,500<small> from</small></span></span></label>
-<label class="b-film"><input checked="" data-name="Launch film" data-price="3000" name="film" type="radio" value="launch"/><span class="b-pic"><img alt="" loading="lazy" src="media/thumb-ostra.jpg"/></span><span class="b-body"><b>Launch film <i class="b-new">Start here</i></b><small>About 60 seconds · final in about 2 weeks</small><span class="b-desc">For a product launch.</span><span class="b-price">$3,000<small> from</small></span></span></label>
-<label class="b-film"><input data-name="Walkthrough film" data-price="4500" name="film" type="radio" value="walk"/><span class="b-pic"><img alt="" loading="lazy" src="media/thumb-presence.jpg"/></span><span class="b-body"><b>Walkthrough film</b><small>90 to 120 seconds · final in about 3 weeks</small><span class="b-desc">For a full walkthrough.</span><span class="b-price">$4,500<small> from</small></span></span></label>
+<label class="b-film"><input data-founder="750" data-name="Short film" data-price="1500" data-shots="3" name="film" type="radio" value="short"/><span class="b-pic"><img alt="" loading="lazy" src="media/thumb-heylist.jpg"/></span><span class="b-body"><b>Short film</b><small>30 to 40 seconds · final in about 1 week</small><span class="b-desc">For one feature or an ad.</span><span class="b-price">$1,500<small> from</small></span></span></label>
+<label class="b-film"><input checked="" data-founder="1500" data-name="Launch film" data-price="3000" data-shots="6" name="film" type="radio" value="launch"/><span class="b-pic"><img alt="" loading="lazy" src="media/thumb-ostra.jpg"/></span><span class="b-body"><b>Launch film <i class="b-new">Start here</i></b><small>About 60 seconds · final in about 2 weeks</small><span class="b-desc">For a product launch.</span><span class="b-price">$3,000<small> from</small></span></span></label>
+<label class="b-film"><input data-founder="1500" data-name="Walkthrough film" data-price="4500" data-shots="6" name="film" type="radio" value="walk"/><span class="b-pic"><img alt="" loading="lazy" src="media/thumb-presence.jpg"/></span><span class="b-body"><b>Walkthrough film</b><small>90 to 120 seconds · final in about 3 weeks</small><span class="b-desc">For a full walkthrough.</span><span class="b-price">$4,500<small> from</small></span></span></label>
 </div>
 </fieldset>
 <fieldset class="b-step" data-rise="">
 <legend><span class="b-no">02</span>Will you be in it?</legend>
 <div class="b-rows">
 <label class="b-row"><input checked="" data-price="0" name="founder" type="radio" value="no"/><span class="b-dot"></span><span class="b-body"><b>No, the product tells the story</b><span class="b-desc">Screens, motion and voice-over only.</span></span><span class="b-price">$0</span></label>
-<label class="b-row b-row-pic"><input data-price="1500" name="founder" type="radio" value="yes"/><span class="b-dot"></span><span class="b-body"><b>Yes, founder on camera <i class="b-new">New</i></b><span class="b-desc">You film yourself on your phone with my one-page guide. I light it, set it in a better room and add a second angle, so it looks like a studio shoot. No crew, no travel. <a href="index.html#how">See it in my own film</a>.</span></span><span class="b-price">+$1,500</span><img alt="" loading="lazy" src="media/films/how-it-works-poster.jpg?v=7"/></label>
+<label class="b-row b-row-pic"><input data-price="1500" name="founder" type="radio" value="yes"/><span class="b-dot"></span><span class="b-body"><b>Yes, founder on camera <i class="b-new">New</i></b><span class="b-desc">You film yourself on your phone with my one-page guide. I light it, set it in a better room and add a second angle, so it looks like a studio shoot. No crew, no travel. <span data-s="shots">Up to 6 shots of you.</span> <a href="index.html#how">See it in my own film</a>.</span></span><span class="b-price" data-s="founderrow">+$1,500</span><img alt="" loading="lazy" src="media/films/how-it-works-poster.jpg?v=7"/></label>
 </div>
 </fieldset>
 <fieldset class="b-step" data-rise="">
 <legend><span class="b-no">03</span>Anything else?</legend>
 <div class="b-rows">
-<label class="b-row"><input data-name="Ad cut" data-price="1000" name="extra" type="checkbox" value="ad"/><span class="b-box"></span><span class="b-body"><b>Ad cut</b><span class="b-desc">A 15 to 30 second ad built from your film's shots, for paid social.</span></span><span class="b-price">$1,000<small> from</small></span></label>
+<label class="b-row"><input data-name="Ad cut" data-price="1000" name="extra" type="checkbox" value="ad"/><span class="b-box"></span><span class="b-body"><b>Ad cut</b><span class="b-desc">A <span data-s="adlen">15 to 30 second</span> ad built from your film's shots, for paid social.</span></span><span class="b-price" data-s="adrow">$1,000<small> from</small></span></label>
 <label class="b-row"><input data-name="After launch" data-price="0" name="extra" type="checkbox" value="after"/><span class="b-box"></span><span class="b-body"><b>After launch</b><span class="b-desc">A new film or ad each month for your next releases. Three months minimum.</span></span><span class="b-price">Ask</span></label>
 </div>
 <p class="b-foot">Brand films: ask, and I'll price them after a short call.</p>
@@ -70,6 +70,7 @@
 <div class="s-total"><small>Your film starts from</small><strong data-s="total">$3,000</strong><span data-s="ask" hidden="">plus monthly work, priced on the call</span></div>
 <a class="pill big s-go" data-s="mail" href="mailto:hello@eyeballfilms.com?subject=Launch%20film&amp;body=Film%3A%20Launch%20film%20(from%20%243%2C000)%0AFounder%20on%20camera%3A%20No%0AExtras%3A%20None%0A%0AProduct%20link%3A%0ALaunch%20date%3A%0AA%20film%20you%20like%3A%0A"><span class="dot"><svg aria-hidden="true" fill="none" height="14" stroke="#F2F0EB" stroke-width="1.6" viewBox="0 0 14 14" width="14"><path d="M2 7h10M8 3l4 4-4 4"></path></svg></span>Start this film</a>
 <button class="s-copy" data-s="copy" type="button">Copy my film brief</button>
+<p class="s-offer" data-s="offer" data-until="2027-01-31T23:59:59+05:30" hidden=""><b>January offer</b> The first two launch films booked by 31 January include a 15-second ad cut, free.</p>
 <p class="s-note">No checkout. I confirm one fixed price after a short call. Half to start, half before the final files.</p>
 <p class="s-open"><span></span>Taking new films for January</p>
 </aside>
@@ -86,5 +87,5 @@
 <script src="main.js?v=10"></script>
 
 
-<script src="curated.js"></script><script src="builder.js?v=1"></script><script>const opt=new URLSearchParams(location.search).get("film");if(opt)document.querySelectorAll("input[name=film]")[Number(opt)]?.click()</script></body>
+<script src="curated.js"></script><script>document.querySelectorAll("[data-until]").forEach(e=>{if(Date.now()<Date.parse(e.dataset.until))e.hidden=false})</script><script src="builder.js?v=3"></script><script>const opt=new URLSearchParams(location.search).get("film");if(opt)document.querySelectorAll("input[name=film]")[Number(opt)]?.click()</script></body>
 </html>

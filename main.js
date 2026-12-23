@@ -49,8 +49,9 @@
   // case player: click to play with sound, then a mute button
   document.querySelectorAll('[data-player]').forEach(box => {
     const v = box.querySelector('video'), play = box.querySelector('.play'), mute = box.querySelector('.mute');
-    play.addEventListener('click', () => { v.muted = false; v.controls = false; v.play(); box.classList.add('playing'); });
+    play.addEventListener('click', () => { v.muted = false; v.controls = false; v.play(); });
     v.addEventListener('click', () => { if (v.paused) v.play(); else v.pause(); });
+    v.addEventListener('play', () => box.classList.add('playing')); // hides the button however the film was started
     mute.addEventListener('click', e => { e.stopPropagation(); v.muted = !v.muted; mute.setAttribute('aria-label', v.muted ? 'Turn sound on' : 'Turn sound off'); mute.innerHTML = v.muted ? ICON_OFF : ICON_ON; });
   });
 

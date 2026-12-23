@@ -444,8 +444,8 @@ footer .legal{border-top:1px solid var(--line);padding-top:22px;padding-bottom:3
 .a-ask{display:flex;align-items:center;gap:1.6cqw;background:#fff;border:1px solid #E2E0D8;border-radius:5cqw;padding:2.2cqh 2.2cqw;font-size:3cqw;min-height:12cqh}
 .a-ask .q{white-space:nowrap;overflow:hidden}
 .a-ask .caret{width:1.5px;height:5cqh;background:#16160F;opacity:0}
-.vis-call.s-type .a-ask .caret{animation:blink .9s steps(1) infinite}
-@keyframes blink{50%{opacity:1}}
+.vis-call.s-type .a-ask .caret{animation:caret-blink .9s steps(1) infinite}
+@keyframes caret-blink{50%{opacity:1}}
 .a-res{display:flex;flex-direction:column;gap:1.7cqh;opacity:0;transform:translateY(8px);transition:opacity .4s var(--ease),transform .5s var(--ease)}
 .vis-call.s-res .a-res{opacity:1;transform:none}
 .a-head{display:flex;justify-content:space-between;align-items:baseline;gap:2cqw;font-size:2.6cqw;margin-bottom:.5cqh}
@@ -545,3 +545,9 @@ footer .legal{border-top:1px solid var(--line);padding-top:22px;padding-bottom:3
 
 /* a right-click on a film card opens the menu for the page link, not the video file */
 a video{pointer-events:none}
+
+/* the eye cursor on film players; the buttons keep the normal pointer */
+.eye-cursor{position:fixed;left:0;top:0;width:58px;height:58px;z-index:60;pointer-events:none;transform:scale(0);will-change:transform;filter:drop-shadow(0 4px 12px rgba(10,10,10,.28))}
+.eye-cursor svg{display:block;width:100%;height:100%}
+.player.has-eye,.player.has-eye video{cursor:none}
+.player.has-eye .mute,.player.has-eye .play{cursor:pointer}

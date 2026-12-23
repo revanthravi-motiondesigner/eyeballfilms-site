@@ -55,6 +55,63 @@
     mute.addEventListener('click', e => { e.stopPropagation(); v.muted = !v.muted; mute.setAttribute('aria-label', v.muted ? 'Turn sound on' : 'Turn sound off'); mute.innerHTML = v.muted ? ICON_OFF : ICON_ON; });
   });
 
+  // film player: the cursor becomes the logo's eye. Mouse only; phones and reduced motion keep the normal pointer
+  const players = document.querySelectorAll('[data-player]');
+  if (players.length && !reduce && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const el = document.createElement('div');
+    el.className = 'eye-cursor'; el.setAttribute('aria-hidden', 'true');
+    el.innerHTML = '<svg viewBox="0 0 24 24"><defs><clipPath id="eyecur"><rect width="24" height="24" rx="6.5"/></clipPath></defs><rect width="24" height="24" rx="6.5" fill="#C9A68E"/><g clip-path="url(#eyecur)"><g class="e"><circle cx="12" cy="12" r="7.2" fill="#0A0A0A"/><circle cx="14.8" cy="9.2" r="1.7" fill="#F2F0EB"/></g><rect class="l" x="0" y="-24" width="24" height="24" fill="#C9A68E"/></g></svg>';
+    document.body.appendChild(el);
+    const eye = el.querySelector('.e'), lid = el.querySelector('.l');
+    const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
+    const spring = (p, to, k, c, dt) => { p.v += ((to - p.n) * k - p.v * c) * dt; p.n += p.v * dt; };
+    const size = { n: 0, v: 0 }, lean = { n: 0, v: 0 }, lx = { n: 0, v: 0 }, ly = { n: 0, v: 0 }, perch = { n: 0, v: 0 };
+    let box = null, v = null, x = 0, y = 0, px = 0, py = 0, vx = 0, vy = 0, moved = 0, last = 0, raf = 0, shut = 1, blinkAt = 0, nextBlink = 0, down = false, overPlay = false, overMute = false, sx = 0, sy = 0;
+    const blink = t => { blinkAt = t; nextBlink = t + 2400 + Math.random() * 2800; };
+    const frame = t => {
+      const dt = clamp((t - last) / 1000, 0.001, 0.033); last = t;
+      const ease = 1 - Math.exp(-dt * 14);
+      vx += ((x - px) / dt - vx) * ease; vy += ((y - py) / dt - vy) * ease; px = x; py = y;
+      const still = t - moved, started = box && box.classList.contains('playing'), paused = started && v.paused;
+      const away = !box || overMute || (started && !paused && still > 2200); // out of the way while you watch
+      // looks where the hand goes, then back at the film (or at the play button before it starts)
+      let tx = 0, ty = 0;
+      const speed = Math.hypot(vx, vy);
+      if (overPlay) { tx = clamp((x - sx) / 40, -2.4, 2.4); ty = 2.3; } // sits on the button and looks down at the pointer
+      else if (speed > 60) { const k = Math.min(1, speed / 700); tx = vx / speed * 2.7 * k; ty = vy / speed * 2.3 * k; }
+      else if (box) { const r = box.getBoundingClientRect(), dx = r.left + r.width / 2 - x, dy = r.top + r.height / 2 - y, d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 160); tx = dx / d * 2.5 * k; ty = dy / d * 2 * k; }
+      if (t > nextBlink && !away) blink(t);
+      const b = (t - blinkAt) / 190, squash = b < 1 ? 1 - 0.92 * Math.sin(Math.PI * b) : 1;
+      shut += ((away ? 1 : paused ? 0.27 : 0) - shut) * (1 - Math.exp(-dt * (away ? 22 : 11)));
+      spring(size, away ? 0 : overPlay ? 0.86 : down ? 0.84 : 1, 420, away ? 40 : 24, dt);
+      spring(lean, overPlay ? 0 : clamp(vx * 0.016, -16, 16), 260, 17, dt);
+      spring(lx, tx, 320, 26, dt); spring(ly, ty, 320, 26, dt);
+      spring(perch, overPlay ? 1 : 0, 240, 19, dt);
+      const cx = x + (sx - x) * perch.n, cy = y + (sy - y) * perch.n;
+      el.style.transform = `translate3d(${cx.toFixed(1)}px,${cy.toFixed(1)}px,0) translate(-50%,-50%) rotate(${lean.n.toFixed(2)}deg) scale(${Math.max(0, size.n).toFixed(3)})`;
+      eye.setAttribute('transform', `translate(${(12 + lx.n).toFixed(2)} ${(12 + ly.n).toFixed(2)}) scale(1 ${squash.toFixed(3)}) translate(-12 -12)`);
+      lid.setAttribute('transform', `translate(0 ${(3.5 + shut * 17.5).toFixed(2)})`);
+      if (!box && size.n < 0.01) { size.n = size.v = 0; el.style.transform = 'scale(0)'; raf = 0; return; }
+      raf = requestAnimationFrame(frame);
+    };
+    players.forEach(p => {
+      p.classList.add('has-eye');
+      const enter = e => {
+        if (e.pointerType !== 'mouse') return;
+        if (box !== p) { box = p; v = p.querySelector('video'); px = e.clientX; py = e.clientY; vx = vy = 0; shut = 1; nextBlink = performance.now() + 1800; }
+        x = e.clientX; y = e.clientY; moved = performance.now();
+        const btn = e.target.closest('.play'); overPlay = !!btn; overMute = !!e.target.closest('.mute');
+        if (btn) { const r = btn.getBoundingClientRect(); sx = r.left + r.width / 2; sy = r.top - 23; }
+        if (!raf) { last = moved; raf = requestAnimationFrame(frame); }
+      };
+      p.addEventListener('pointerenter', enter); p.addEventListener('pointermove', enter, { passive: true });
+      p.addEventListener('pointerleave', () => { box = null; down = overPlay = overMute = false; });
+      p.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') { down = true; moved = performance.now(); blink(moved); } });
+      p.addEventListener('click', () => { overPlay = false; });
+      addEventListener('pointerup', () => { down = false; });
+    });
+  }
+
   // launch cards: colour and a moving clip on hover
   document.querySelectorAll('.card').forEach(c => {
     const v = c.querySelector('video'); if (!v) return;

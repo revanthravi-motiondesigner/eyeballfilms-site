@@ -542,3 +542,6 @@ footer .legal{border-top:1px solid var(--line);padding-top:22px;padding-bottom:3
 .s-offer b,.rate-offer b{color:var(--sand);font-weight:600;margin-right:6px}
 .b-price s{color:#9C9A94;font-size:.75em;margin-right:4px}
 .s-offer[hidden],.rate-offer[hidden]{display:none}
+
+/* a right-click on a film card opens the menu for the page link, not the video file */
+a video{pointer-events:none}

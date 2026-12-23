@@ -2,6 +2,12 @@
   document.documentElement.classList.add('js');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // films: no right-click save, no download or picture-in-picture button
+  const guard = v => { v.setAttribute('controlslist', 'nodownload noremoteplayback'); v.disablePictureInPicture = true; v.disableRemotePlayback = true; };
+  document.querySelectorAll('video').forEach(guard);
+  for (const n of ['loadstart', 'play']) document.addEventListener(n, e => { if (e.target.tagName === 'VIDEO') guard(e.target); }, true);
+  document.addEventListener('contextmenu', e => { if (e.target.closest('video, .player, [data-compare], a[href*=".mp4"]')) e.preventDefault(); });
+
   // header turns solid once you scroll
   const top = document.querySelector('.top');
   const onScroll = () => top && top.classList.toggle('scrolled', scrollY > 40);

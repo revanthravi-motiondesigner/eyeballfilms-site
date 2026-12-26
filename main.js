@@ -115,11 +115,11 @@
   // launch cards: colour and a moving clip on hover
   document.querySelectorAll('.card').forEach(c => {
     const v = c.querySelector('video'); if (!v) return;
-    // browsers that refuse a clip before the first click (Edge "limit autoplay") get a looping WebP instead
+    // browsers that refuse a clip before the first click (Edge "limit autoplay") get a looping AVIF instead (WebP where AVIF is missing)
     const fallback = () => {
       const src = c.dataset.anim; if (!src) return;
       let im = c.querySelector('img.anim');
-      if (!im) { im = document.createElement('img'); im.className = 'anim'; im.alt = ''; im.setAttribute('aria-hidden', 'true'); im.decoding = 'async'; im.src = src; v.after(im); }
+      if (!im) { im = document.createElement('img'); im.className = 'anim'; im.alt = ''; im.setAttribute('aria-hidden', 'true'); im.decoding = 'async'; im.onerror = () => { im.onerror = null; im.src = src; }; im.src = src.replace(/\.webp$/, '.avif'); v.after(im); }
       c.classList.add('anim-on');
     };
     // if the clip has not started soon (refused, stalled or still loading), show the WebP until it does

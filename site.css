@@ -551,3 +551,7 @@ a video{pointer-events:none}
 .eye-cursor svg{display:block;width:100%;height:100%}
 .player.has-eye,.player.has-eye video{cursor:none}
 .player.has-eye .mute,.player.has-eye .play{cursor:pointer}
+/* the newest film sits in front: full width, in colour */
+.card.wide{grid-column:1/-1}
+.card.wide .frame{border-radius:22px}
+.card.wide img{filter:none}

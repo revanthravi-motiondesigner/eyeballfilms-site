@@ -9,3 +9,10 @@
 .cmp-tag{position:absolute;top:18px;padding:6px 14px;border-radius:100px;background:rgba(10,10,10,.72);color:var(--ink);font-size:14px;font-weight:500;pointer-events:none}
 .cmp-tag.l{left:18px}.cmp-tag.r{right:18px}
 .two video{display:block}
+/* film first: the player opens the page, the title follows */
+section.case-hero.film-first{padding-top:112px}
+.film-first .player{margin-top:0}
+.film-first .case-top{margin-top:56px}
+/* the button sits under the title on the poster, not on top of it */
+.film-first .player .play{inset:auto auto 9% 5.8%;margin:0}
+@media (max-width:860px){.film-first .player .play{left:5.8%;bottom:7%;font-size:13px;padding:4px 13px 4px 4px;gap:8px;min-height:0;height:auto}.film-first .player .play .dot{width:26px;height:26px}section.case-hero.film-first{padding-top:96px}.film-first .case-top{margin-top:36px}}

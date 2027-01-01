@@ -33,9 +33,8 @@
     if (!reduce) wall.classList.add('run');
   });
 
-  // hero field
-  const fieldHost = document.querySelector('[data-field]');
-  if (fieldHost && window.EyeballField) EyeballField(fieldHost, {});
+  // the moving colour field: hero, and the last section
+  if (window.EyeballField) document.querySelectorAll('[data-field]').forEach(h => EyeballField(h, h.classList.contains('end') ? { fade: 0.8 } : {}));
 
   // reel: muted loop, click anywhere on it for sound
   document.querySelectorAll('[data-reel]').forEach(box => {

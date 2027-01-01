@@ -3,7 +3,7 @@
   --line:rgba(255,255,255,0.09); --card:#131313; --sand:#C9A68E;
   --head:'Bricolage Grotesque','Hanken Grotesk',system-ui,sans-serif;
   --body:'Hanken Grotesk',system-ui,sans-serif;
-  --ease:cubic-bezier(0.22,1,0.36,1);
+  --ease:cubic-bezier(0.22,1,0.36,1); --wrap:1200px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -11,7 +11,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font
 a{color:inherit;text-decoration:none}
 img,video{display:block;max-width:100%}
 button{font:inherit;color:inherit}
-.wrap{max-width:1200px;margin:0 auto;padding:0 32px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 32px}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 :focus-visible{outline:2px solid var(--sand);outline-offset:3px;border-radius:6px}
 
@@ -198,8 +198,13 @@ section.case-hero{padding-top:160px}
 .two figcaption{margin-top:12px;font-size:15px;color:var(--mute)}
 .prose{display:grid;grid-template-columns:1fr 1.6fr;gap:48px}
 .prose p{margin:0 0 16px;color:var(--mute)}
-.pager{display:flex;justify-content:space-between;gap:16px;padding:56px 0 0;font-size:16px;color:var(--mute)}
-.pager a:hover{color:var(--ink)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:56px;padding-top:32px;border-top:1px solid var(--line)}
+.pager a{display:flex;align-items:center;gap:22px;font-family:var(--head);font-weight:500;font-size:clamp(20px,2vw,28px);line-height:1.15;letter-spacing:-.015em}
+.pager a.next{justify-content:flex-end;text-align:right}
+.pager small{display:block;font-family:var(--body);font-size:14px;letter-spacing:0;color:var(--dim);margin-bottom:6px}
+.pager img{width:176px;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid var(--line);transition:transform .6s var(--ease)}
+.pager a:hover img{transform:scale(1.03)}
+@media (max-width:700px){.pager{grid-template-columns:1fr;gap:16px}.pager a.next{justify-content:flex-start;text-align:left;order:-1}.pager .next img{order:-1}.pager img{width:120px}.pager a{gap:16px}}
 
 /* case pages, round 6 */
 .case-label{display:block;color:var(--sand);font-size:15px;margin-bottom:18px}
@@ -265,7 +270,7 @@ body.lb-open{overflow:hidden}
 
 /* hero: words left, moving wall of film frames right */
 .hero{padding:0}
-.hero-split{position:relative;display:grid;grid-template-columns:minmax(0,600px) minmax(0,1fr);gap:56px;align-items:center;height:max(700px,min(100vh,940px));padding:0 16px 0 max(32px,calc((100vw - 1200px)/2 + 32px))}
+.hero-split{position:relative;display:grid;grid-template-columns:minmax(0,600px) minmax(0,1fr);gap:56px;align-items:center;height:max(700px,min(100vh,940px));padding:0 16px 0 max(32px,calc((100vw - var(--wrap))/2 + 32px))}
 .hero-text{padding-top:64px}
 .hero h1{font-size:clamp(40px,4.6vw,68px);line-height:1.04}
 .hero .lead{margin-top:24px}
@@ -488,8 +493,8 @@ footer .legal{border-top:1px solid var(--line);padding-top:22px;padding-bottom:3
 .b-pic img{width:100%;height:100%;object-fit:cover;filter:saturate(.85);transition:transform .6s var(--ease)}
 .b-film:hover .b-pic img{transform:scale(1.04)}
 .b-pic em{position:absolute;left:10px;top:10px;font-style:normal;font-size:12px;font-weight:600;background:rgba(10,10,10,.78);color:var(--sand);padding:4px 10px;border-radius:100px}
-.b-film::after{content:"";position:absolute;right:12px;top:12px;width:20px;height:20px;border-radius:50%;border:1.5px solid rgba(255,255,255,.7);background:rgba(10,10,10,.4)}
-.b-film:has(input:checked)::after{border-color:var(--sand);background:radial-gradient(circle,var(--sand) 0 5px,rgba(10,10,10,.6) 6px)}
+.b-film::after{content:"";position:absolute;right:12px;top:12px;width:20px;height:20px;border-radius:50%;border:2px solid #F2F0EB;background:#0A0A0A}
+.b-film:has(input:checked)::after{border-color:#0A0A0A;background:radial-gradient(circle,var(--sand) 0 5px,#0A0A0A 6px);box-shadow:0 0 0 1.5px var(--sand)}
 .b-film .b-body{display:flex;flex-direction:column;gap:6px;padding:18px 20px 20px;flex:1}
 .b-body b{font-weight:600;font-size:17px}
 .b-body small{color:var(--dim);font-size:13.5px}
@@ -522,7 +527,7 @@ footer .legal{border-top:1px solid var(--line);padding-top:22px;padding-bottom:3
 .s-total small{color:var(--dim);font-size:13px}
 .s-total strong{font-family:var(--head);font-weight:500;font-size:48px;line-height:1.05}
 .s-total span{color:var(--mute);font-size:13.5px}
-.s-go{width:100%;justify-content:space-between}
+.s-go{width:100%;justify-content:center;position:relative;padding-left:24px}.s-go .dot{position:absolute;left:9px}
 .s-copy{display:block;margin:14px auto 0;background:none;border:0;color:var(--mute);text-decoration:underline;text-underline-offset:4px;cursor:pointer;font-size:14.5px}
 .s-copy:hover{color:var(--ink)}
 .s-note{color:var(--dim);font-size:13px;text-align:center;margin:12px 0 0;line-height:1.5}
@@ -555,3 +560,14 @@ a video{pointer-events:none}
 .card.wide{grid-column:1/-1}
 .card.wide .frame{border-radius:22px}
 .card.wide img{filter:none}
+
+/* film first: the player opens the page, the title follows */
+section.case-hero.film-first{padding-top:112px}
+.film-first .player{margin-top:0}
+.film-first .case-top{margin-top:56px}
+/* the button sits under the title on the poster, not on top of it */
+.film-first .player .play{inset:auto auto var(--py,9%) 5.8%;margin:0;box-shadow:0 8px 28px rgba(10,10,10,.2)}
+@media (max-width:860px){.film-first .player .play{left:5.8%;bottom:var(--py,7%);font-size:13px;padding:4px 13px 4px 4px;gap:8px;min-height:0;height:auto}.film-first .player .play .dot{width:26px;height:26px}section.case-hero.film-first{padding-top:96px}.film-first .case-top{margin-top:36px}}
+
+/* big monitors: use more of the width. 1256px of picture keeps the 1280px clips sharp */
+@media (min-width:1600px){:root{--wrap:1320px}}
